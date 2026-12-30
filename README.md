@@ -6,6 +6,7 @@ QuickHighlight is a local-first Chrome extension for highlighting text on web pa
 
 **Free plan** (no account needed):
 
+- Up to 2,500 highlights across 500 pages, with up to 500 highlights per page
 - Local highlights in 4 colors
 - Notes and tags on any highlight
 - Automatic restore when you revisit a page
@@ -14,8 +15,9 @@ QuickHighlight is a local-first Chrome extension for highlighting text on web pa
 - Copy the current page's highlights as Markdown
 - Full JSON backup and restore
 
-**Pro** ($4.99/month or $59.99 lifetime) adds:
+**Pro** ($4.99/month with a 1-month free trial, or $59.99 lifetime) adds:
 
+- More space: up to 10,000 highlights across 2,000 pages, with up to 500 highlights per page
 - Obsidian `.md` export with customizable YAML frontmatter
 - All-pages Markdown & Obsidian `.zip` vault bundle
 - Notion-ready export
@@ -25,9 +27,9 @@ Pro is sold through Polar and is activated in the extension's **Pro & License** 
 
 ## License & backups
 
-One Pro license works in up to 3 Chrome browsers. To move it, deactivate it in the old browser or from the Polar customer portal. Backups include your highlights but not your license, so keep your license email. All plans hold up to 10,000 highlights.
+One Pro license works in up to 3 Chrome browsers. To move it, deactivate it in the old browser or from the Polar customer portal. Backups include your highlights but not your license, so keep your license email. Free holds up to 2,500 highlights and 500 pages; Pro up to 10,000 highlights and 2,000 pages.
 
-Every plan, including Pro, holds up to 500 highlights per page, 2,000 pages, and 10,000 highlights in total. Highlights are stored only in your Chrome browser and are not synced; back them up before uninstalling QuickHighlight or changing computers.
+If a free user reaches the highlight or page limit, QuickHighlight shows an Upgrade button. Reaching a limit, ending Pro, or restoring a large backup never deletes highlights: they stay viewable, editable, exportable, and backed up, and only new highlights beyond the current plan are blocked. Restoring a backup works regardless of plan limits, subject only to Chrome's 10 MB storage cap. See [Plan limits](https://rivonafounder-pixel.github.io/quickhighlight-site/guide.html#plan-limits) in the user guide. Highlights are stored only in your Chrome browser and are not synced; back them up before uninstalling QuickHighlight or changing computers.
 
 Read the step-by-step [user guide](https://rivonafounder-pixel.github.io/quickhighlight-site/guide.html).
 

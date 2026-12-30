@@ -52,7 +52,7 @@
         <li><a href="#move">Move Pro to a new computer</a></li>
         <li><a href="#activation-limit">If you hit the activation limit</a></li>
         <li><a href="#offline">Offline, cancelled or failed payment</a></li>
-        <li><a href="#limits">Limits on every plan</a></li>
+        <li><a href="#plan-limits">Plan limits</a></li>
         <li><a href="#help">Help</a></li>
       </ol>
     </nav>
@@ -120,10 +120,10 @@
       <li>Check the message that appears, then open <strong>All Pages</strong> to see your highlights.</li>
       <li>If you use Pro, activate your license again by following the <a href="#activate">activation steps</a>.</li>
     </ol>
-    <p>Restoring is free on every plan. A restore does not turn Pro on or off in this browser. If the restored highlights would take up more space than Chrome allows for QuickHighlight, the restore will not be applied.</p>
+    <p>Restoring is free for Free and Pro users. A restore does not turn Pro on or off in this browser. You can restore a backup even if it has more highlights or pages than your plan allows; the only limit is Chrome's 10 MB storage cap for QuickHighlight. If the restored highlights would take up more space than that, the restore will not be applied. See <a href="#plan-limits">Plan limits</a> for what happens after you restore more than your plan allows.</p>
 
     <h2 id="activate">Buy and activate Pro</h2>
-    <p>Pro costs $4.99 per month with a 1-month free trial, or $59.99 as a one-time lifetime payment. Pro adds exports for Obsidian and Notion, including exporting all your pages at once.</p>
+    <p>Pro costs $4.99 per month with a 1-month free trial, or $59.99 as a one-time lifetime payment. Pro increases your limits to 10,000 highlights and 2,000 pages. It also adds Obsidian export with custom frontmatter, Notion export, and all-pages Markdown and Obsidian <code>.zip</code> bundle exports. See <a href="#plan-limits">Plan limits</a>.</p>
     <ol>
       <li>Open the <a href="https://buy.polar.sh/polar_cl_H6cOXmIkUPaTCQDXLpwbWboJHbehjsIb3NabL2SuBTj" rel="noopener">QuickHighlight checkout on Polar</a>, or click <strong>Get Pro</strong> in the extension's <strong>Pro &amp; License</strong> tab.</li>
       <li>Choose the monthly or lifetime plan and complete checkout.</li>
@@ -177,30 +177,44 @@
     <h3>If you have been offline for more than 21 days</h3>
     <ol>
       <li>Your highlights remain available, but Pro pauses until the license can be checked.</li>
+      <li>While Pro is paused, the Free plan limits apply to new highlights. See <a href="#plan-limits-lapse">If Pro ends or pauses</a>.</li>
       <li>Connect to the internet.</li>
       <li>Open QuickHighlight, go to <strong>Pro &amp; License</strong>, and click <strong>Recheck license</strong>.</li>
     </ol>
     <h3>If your monthly subscription is cancelled or a payment fails</h3>
     <ol>
-      <li>Pro locks at a later license check.</li>
-      <li>Your highlights, notes, and tags stay in your browser.</li>
+      <li>Pro locks at a later license check, and the Free plan limits apply to new highlights.</li>
+      <li>Your highlights, notes, and tags stay in your browser. You can still view, edit, and export them. See <a href="#plan-limits-lapse">If Pro ends or pauses</a>.</li>
       <li>You can still use all free features, including backup and restore.</li>
     </ol>
     <p>A lifetime license never expires. It still needs an online check from time to time, so it also pauses after more than 21 days offline until a check succeeds.</p>
 
-    <h2 id="limits">Limits on every plan</h2>
-    <p>Free, Pro Monthly, and Pro Lifetime all have the same storage limits:</p>
+    <h2 id="plan-limits"><span id="limits"></span>Plan limits</h2>
     <ul>
-      <li>Up to <strong>500 highlights</strong> on one page</li>
-      <li>Up to <strong>2,000 pages</strong></li>
-      <li>Up to <strong>10,000 highlights</strong> in total</li>
+      <li><strong>Free:</strong> up to <strong>2,500 highlights</strong> in total, <strong>500 pages</strong>, and <strong>500 highlights</strong> on one page</li>
+      <li><strong>Pro Monthly and Pro Lifetime:</strong> up to <strong>10,000 highlights</strong> in total, <strong>2,000 pages</strong>, and <strong>500 highlights</strong> on one page</li>
     </ul>
-    <p>Buying Pro does not increase these limits. If you reach a limit:</p>
+
+    <h3>Check how much space you have used</h3>
+    <p>On the Free plan, the QuickHighlight popup shows your usage, for example <em>2,250 of 2,500 highlights · 5 of 500 pages</em>. When you have used 90% or more of your highlight or page limit (2,250 highlights or 450 pages), an <strong>Upgrade</strong> link appears next to it.</p>
+
+    <h3>If you reach a Free plan limit</h3>
     <ol>
-      <li>Download a backup from the <strong>Backup</strong> tab if you want to keep a copy.</li>
-      <li>Delete highlights you no longer need. To make room when you have reached the page limit, delete the highlights from pages you no longer need.</li>
-      <li>Add your new highlight again.</li>
+      <li>If you try to add a highlight after reaching 2,500 highlights, or try to highlight a new page after reaching 500 pages, QuickHighlight does not add it and shows a message. For example: <em>Free plan limit reached: 2,500 highlights. Upgrade to Pro for up to 10,000 highlights and 2,000 pages.</em></li>
+      <li>Click <strong>Upgrade</strong> in that message to open the Pro checkout page. After buying Pro, <a href="#activate">activate your license</a>.</li>
+      <li>To stay on the Free plan, download a backup from the <strong>Backup</strong> tab if you want to keep a copy, then delete highlights you no longer need. If you have reached the page limit, delete all highlights from pages you no longer need. You can then add new highlights again.</li>
     </ol>
+    <p>If you have reached only the page limit, you can still add highlights to pages that already have them, as long as you are within the other limits.</p>
+
+    <h3>If you reach a Pro limit or the per-page limit</h3>
+    <p>If you are on Pro and reach 10,000 highlights or 2,000 pages, QuickHighlight shows a message asking you to delete some highlights. Each page holds up to 500 highlights on Free and Pro, so upgrading does not let you add more than 500 highlights to a single page. Delete highlights you no longer need, or highlight text on another page if only that page is full.</p>
+
+    <h3 id="plan-limits-lapse">If Pro ends or pauses</h3>
+    <p>If Pro ends or is deactivated, or if it pauses after more than 21 days offline, the Free plan limits apply to new highlights. The same situation can happen if you restore a backup that has more highlights than the Free plan allows.</p>
+    <p><strong>Nothing is deleted.</strong> All your existing highlights stay in your browser. You can still view and edit them, export them, and download a backup. Free users can use Copy Markdown and JSON backup; Pro export options require an active Pro license. Only adding new highlights beyond your current limits is blocked until you delete some highlights or upgrade to, renew, or reactivate Pro.</p>
+
+    <h3>Restore a large backup</h3>
+    <p>Restoring a backup works regardless of your plan limits, including with Merge or Replace. The only limit is Chrome's 10 MB storage cap. If the restored library is over your plan's limits, all restored highlights are kept, and you can't add new highlights beyond those limits until you delete some or upgrade. See <a href="#restore">Restore on a new computer</a>.</p>
 
     <h2 id="help">Help</h2>
     <ol>
