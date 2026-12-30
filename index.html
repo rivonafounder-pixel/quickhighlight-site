@@ -131,6 +131,11 @@
     .price-card ul { padding-left: 20px; margin: 0 0 22px; color: var(--ink-2); font-size: 15.5px; flex: 1; }
     .price-card li { margin: 5px 0; }
     .price-card .btn { width: 100%; }
+    .license-note { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 24px 28px; }
+    .license-note h3 { margin: 0 0 8px; font-size: 20px; }
+    .license-note p { margin: 8px 0 0; color: var(--ink-2); }
+    .license-note .license-limits { color: var(--muted); font-size: 15.5px; }
+    .limits-note { margin: 20px 0 0; text-align: center; color: var(--ink-2); font-size: 15.5px; }
     .pricing-foot { text-align: center; color: var(--muted); font-size: 14.5px; margin: 22px 0 0; }
 
     /* Delivery */
@@ -163,6 +168,9 @@
     }
     @media (max-width: 560px) {
       .wrap { padding: 0 18px; }
+      .nav { gap: 10px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+      .nav-links { gap: 14px; }
+      .license-note { padding: 22px; }
       .features { grid-template-columns: 1fr; }
       .nav-links a.hide-sm { display: none; }
       .hero { padding: 48px 0 24px; }
@@ -185,6 +193,7 @@
       <nav class="nav-links" aria-label="Main">
         <a class="hide-sm" href="#features">Features</a>
         <a href="#pricing">Pricing</a>
+        <a href="./guide.html">Guide</a>
         <a class="hide-sm" href="./privacy-policy.html">Privacy</a>
         <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_H6cOXmIkUPaTCQDXLpwbWboJHbehjsIb3NabL2SuBTj" rel="noopener">Get Pro</a>
       </nav>
@@ -260,7 +269,7 @@
             </div>
             <p class="sub">No account needed.</p>
             <ul class="checks">
-              <li>Up to 10,000 local highlights (500/page, 2,000 pages) in 4 colors</li>
+              <li>Local highlights in 4 colors</li>
               <li>Notes &amp; tags on any highlight</li>
               <li>Auto-restore of your highlights when you revisit a page</li>
               <li>Search &amp; tag filtering across your highlight library</li>
@@ -283,6 +292,7 @@
             </ul>
           </div>
         </div>
+        <p class="limits-note"><strong>Limits on every plan:</strong> Free and both Pro plans hold up to 500 highlights per page, 2,000 pages, and 10,000 highlights in total. Pro does not increase these limits.</p>
       </div>
     </section>
 
@@ -297,9 +307,9 @@
           <div class="price-card">
             <h3>Free</h3>
             <p class="price">$0 <small>Free plan</small></p>
-            <p class="price-note">Local highlighting (up to 500/page, 2,000 pages, 10,000 total), notes, tags, search, Copy Markdown, and JSON backup &amp; restore.</p>
+            <p class="price-note">Local highlighting, notes, tags, search, Copy Markdown, and JSON backup &amp; restore.</p>
             <ul>
-              <li>Up to 10,000 local highlights (500/page, 2,000 pages) in 4 colors</li>
+              <li>Local highlights in 4 colors</li>
               <li>Notes, tags, and auto-restore</li>
               <li>Search &amp; tag filtering</li>
               <li>Copy Current Page as Markdown</li>
@@ -335,6 +345,12 @@
             <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_H6cOXmIkUPaTCQDXLpwbWboJHbehjsIb3NabL2SuBTj" rel="noopener">Get Lifetime Pro</a>
           </div>
         </div>
+        <div class="license-note" id="license-backups">
+          <h3>License &amp; backups</h3>
+          <p>One Pro license works in up to 3 Chrome browsers. To move it, deactivate it in the old browser or from the Polar customer portal. Backups include your highlights but not your license, so keep your license email. All plans hold up to 10,000 highlights.</p>
+          <p class="license-limits">On every plan, including Pro, you can save up to 500 highlights per page, 2,000 pages, and 10,000 highlights in total.</p>
+          <p><a href="./guide.html">Read the step-by-step user guide</a> · <a href="https://polar.sh/quickhighlight/portal" rel="noopener">Polar customer portal</a></p>
+        </div>
         <p class="pricing-foot">Prices shown in USD. Checkout is handled by Polar, our merchant of record, which may show local currency and applicable taxes.</p>
       </div>
     </section>
@@ -352,7 +368,7 @@
             <li>QuickHighlight runs no server of its own. Your highlights, notes, tags, and the pages you highlight stay in your browser's local storage.</li>
             <li>No account is needed for the Free plan.</li>
             <li>If you buy Pro, checkout is handled by Polar, which processes your email and payment details; those appear to the seller as order records in Polar.</li>
-            <li>Activating Pro sends your license key and activation details to Polar to activate, recheck (at most once a day), and deactivate the license. Your highlights are never included.</li>
+            <li>Activating Pro sends your license key and activation details to Polar to activate, recheck (about once a day), and deactivate the license. Your highlights are never included.</li>
           </ul>
         </div>
       </div>
@@ -378,7 +394,7 @@
               <p>Open the QuickHighlight popup, go to the <strong>Pro &amp; License</strong> tab, paste your license key, and click Activate.</p>
             </li>
           </ol>
-          <p class="help">Need help with your license? Email <a href="mailto:rivona.founder@gmail.com">rivona.founder@gmail.com</a>.</p>
+          <p class="help">Need help with your license? See the <a href="./guide.html#activate">user guide</a> or email <a href="mailto:rivona.founder@gmail.com">rivona.founder@gmail.com</a>.</p>
         </div>
       </div>
     </section>
@@ -393,6 +409,7 @@
         </a>
         <div class="foot-links">
           <a href="#pricing">Pricing</a>
+          <a href="./guide.html">User guide</a>
           <a href="mailto:rivona.founder@gmail.com">Support: rivona.founder@gmail.com</a>
           <a href="./privacy-policy.html">Privacy Policy</a>
         </div>

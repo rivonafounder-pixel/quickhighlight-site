@@ -6,7 +6,7 @@ QuickHighlight is a local-first Chrome extension for highlighting text on web pa
 
 **Free plan** (no account needed):
 
-- Local highlights in 4 colors (up to 500 per page, 2,000 pages, 10,000 total)
+- Local highlights in 4 colors
 - Notes and tags on any highlight
 - Automatic restore when you revisit a page
 - Popup search and tag filtering across your highlight library
@@ -22,6 +22,14 @@ QuickHighlight is a local-first Chrome extension for highlighting text on web pa
 - Custom export templates
 
 Pro is sold through Polar and is activated in the extension's **Pro & License** tab with the license key from your purchase email.
+
+## License & backups
+
+One Pro license works in up to 3 Chrome browsers. To move it, deactivate it in the old browser or from the Polar customer portal. Backups include your highlights but not your license, so keep your license email. All plans hold up to 10,000 highlights.
+
+Every plan, including Pro, holds up to 500 highlights per page, 2,000 pages, and 10,000 highlights in total. Highlights are stored only in your Chrome browser and are not synced; back them up before uninstalling QuickHighlight or changing computers.
+
+Read the step-by-step [user guide](https://rivonafounder-pixel.github.io/quickhighlight-site/guide.html).
 
 ## Privacy
 
