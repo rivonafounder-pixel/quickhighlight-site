@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickHighlight Privacy Policy</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="./assets/store-icon-128x128.png" />
+  <style>
+    body { margin: 0; background: #fbfaf7; color: #1f2328; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { font-size: 32px; margin: 0 0 4px; }
+    h2 { font-size: 21px; margin-top: 36px; }
+    .updated { color: #656d76; margin-bottom: 28px; }
+    code { background: #f0eee8; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+    a { color: #0969da; }
+    .summary { background: #eef8ef; border: 1px solid #b7dfbc; border-radius: 14px; padding: 18px 22px; margin: 0 0 28px; }
+    .summary h2 { margin: 0 0 6px; font-size: 22px; }
+    .summary p { margin: 6px 0; }
+    .back { display: inline-block; margin-bottom: 20px; font-size: 15px; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./index.html">&larr; Back to QuickHighlight</a>
+    <h1>QuickHighlight Privacy Policy</h1>
+    <p class="updated">Effective date: December 29, 2026 · Last updated: December 29, 2026</p>
+
+    <div class="summary">
+      <h2>Your highlights stay on your device</h2>
+      <p><strong>No analytics. No tracking. We never see your highlights.</strong></p>
+      <p>QuickHighlight's developer runs no server and receives none of your highlights, notes, tags, or browsing data. They are stored only in your browser and are not synced, and no account is needed for the Free plan.</p>
+      <p>The one exception is Pro. If you buy Pro, Polar handles the checkout and processes your email and payment details, which the seller can see as order records in Polar. If you activate Pro, the extension sends your license key and activation ID (along with the seller's Polar organization ID, a fixed device label on activation, and the benefit ID on validation) to Polar to activate the license, recheck it (about once a day, retrying if Polar is unreachable or the device clock moves backwards), and deactivate it. Your highlights, notes, and tags are never part of those requests.</p>
+    </div>
+
+    <p>QuickHighlight is a browser extension that lets you highlight text on web pages, add notes and tags, restore those highlights when you return to a page, back them up locally, and export them. This policy explains what data the extension handles and where it goes.</p>
+
+    <h2>Summary</h2>
+    <ul>
+      <li>Your highlights, notes, and tags are stored locally in your browser using <code>chrome.storage.local</code> and are not synced to any server.</li>
+      <li>No account or sign-up is required for the Free plan.</li>
+      <li>QuickHighlight does not use analytics, advertising, or tracking of any kind.</li>
+      <li>The only external network request is the optional Polar license flow: activation when you enter a license key, periodic rechecks of a stored license (about once a day, with retries if a previous check could not reach Polar or if the device clock moved backwards), and deactivation when you remove the license.</li>
+    </ul>
+
+    <h2>Data stored on your device</h2>
+    <p>When you create a highlight, QuickHighlight saves the highlighted text, a small amount of surrounding text (prefix and suffix) and approximate character position used to find the highlight again, its color, your note, your tags, the page title, the full page address (with any <code>#fragment</code> removed), and creation/update timestamps. This information is kept only in your browser's local extension storage (<code>chrome.storage.local</code>) on your device and is not synced.</p>
+    <p>To power the optional in-popup backup reminder, QuickHighlight also stores two local dates in <code>chrome.storage.local</code>: the date you last started a backup download (<code>qh_last_backup_at</code>) and the date you last dismissed the backup reminder (<code>qh_backup_reminder_dismissed_at</code>).</p>
+    <p>If you activate Pro with a Polar license, the extension stores only the license key, the activation ID, the Polar organization ID and license-key benefit ID it was activated for, the activation, last validation, and expiration (if any) timestamps, the license source, and the license status, all locally. It does not store the purchaser's email address. If you customize it, your Obsidian frontmatter template is also stored locally.</p>
+    <p>None of this data is synced to any server operated by QuickHighlight. Uninstalling QuickHighlight deletes all data stored locally in this browser, and we cannot recover it.</p>
+
+    <h2>Local JSON backups</h2>
+    <p>QuickHighlight lets you download a JSON backup file from the <strong>Backup</strong> tab (or the in-popup backup reminder) at no cost. Backup files are created only when you explicitly request one. They are <strong>unencrypted</strong> JSON files saved where your browser stores downloads (or the location you choose).</p>
+    <p>A backup file contains your highlights, surrounding context snippets, positions, colors, notes, tags, timestamps, page titles, and full page addresses (with any <code>#fragment</code> removed). It does <strong>not</strong> include your Polar license key, your custom Obsidian template, or your local last-backup and reminder-dismissal dates. Once created, you control those backup files and are responsible for keeping them safe or deleting them.</p>
+
+    <h2>Page access</h2>
+    <p>QuickHighlight runs on web pages so it can show the highlight toolbar when you select text and redraw your saved highlights when you revisit a page. It reads the text you select and the text of pages where you have saved highlights, only to create and restore highlights. Page content is never sent anywhere.</p>
+
+    <h2>Pro license activation (Polar)</h2>
+    <p>Pro is sold through Polar, which acts as the merchant of record. If you buy Pro and paste your license key into the Pro &amp; License tab, the extension sends that license key to Polar's license key API (<code>https://api.polar.sh/v1/customer-portal/license-keys/activate</code>) to confirm that the key is valid and to register this browser as an activation. A stored license is rechecked about once a day through <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code> (and retried when a previous check could not reach Polar or if the device clock moved backwards). If the browser stays offline for more than 21 days since the last successful check, Pro features are temporarily paused without deleting your stored license, and resume automatically once a recheck succeeds. Deactivating the license calls <code>https://api.polar.sh/v1/customer-portal/license-keys/deactivate</code>; if Polar cannot be reached, the local license record is kept so you can retry, or you can choose to remove it locally anyway. These requests send the license key, the seller's Polar organization ID, a fixed device label ("QuickHighlight Chrome") on activation, the activation ID (on validation and deactivation), and the license-key benefit ID (on validation). Polar's response includes license details and may include customer details such as the purchaser's email address. The extension does not save the purchaser's email address or other customer details. It keeps only the license key, activation ID, organization and benefit IDs, timestamps, source, and license status locally so it can remember that Pro is unlocked. No request is made to Polar unless you activate, recheck, or deactivate a license key. The offline demo key, when enabled for testing, is checked locally and is not sent anywhere. Purchases and payment details are handled by Polar under its own privacy policy: <a href="https://polar.sh/legal/privacy-policy" rel="noopener">https://polar.sh/legal/privacy-policy</a>.</p>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not collect, sell, or share your highlights, notes, tags, or browsing data.</li>
+      <li>The only data involved is Pro licensing and purchases: license details sent to Polar when you activate, recheck, or deactivate a license, and the email and payment details Polar processes at checkout, which the seller can see as order records in Polar.</li>
+      <li>We do not track the websites you visit.</li>
+      <li>We do not use cookies, analytics SDKs, or remote code.</li>
+    </ul>
+
+    <h2>Removing your data and releasing activations</h2>
+    <p>You can delete individual highlights from the page or the popup at any time. Uninstalling QuickHighlight permanently deletes all data stored locally in this browser, and we cannot recover it — download a JSON backup first if you want to keep a copy. Backup files you downloaded remain on your computer until you delete them yourself.</p>
+    <p>Uninstalling the extension does <strong>not</strong> automatically release a Polar license activation slot. Before uninstalling, deactivate your license from the <strong>Pro &amp; License</strong> tab (which asks Polar to release that activation slot and removes the stored license record from this browser; if Polar cannot be reached, the record is kept for retry unless you choose local-only removal), or manage your activations in the Polar customer portal.</p>
+
+    <h2>Children</h2>
+    <p>QuickHighlight is not directed at children under 13 and does not knowingly collect personal information from children.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the updated version will be posted at this address with a new "Effective date" / "Last updated" date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy can be sent to <a href="mailto:rivona.founder@gmail.com">rivona.founder@gmail.com</a>.</p>
+
+    <p style="margin-top:32px;font-size:13px;color:#656d76;">Obsidian and Notion are trademarks of their respective owners. QuickHighlight is an independent tool and is not affiliated with or endorsed by Obsidian or Notion.</p>
+  </main>
+</body>
+</html>

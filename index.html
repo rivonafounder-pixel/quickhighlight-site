@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickHighlight — Highlight any web page, with notes, tags, and Markdown exports</title>
+  <meta name="description" content="QuickHighlight is a local-first Chrome extension for highlighting web articles with notes, tags, instant search, and Markdown, Obsidian, and Notion exports. No account required." />
+  <link rel="icon" type="image/png" sizes="128x128" href="./assets/store-icon-128x128.png" />
+  <link rel="apple-touch-icon" href="./assets/store-icon-128x128.png" />
+  <style>
+    :root {
+      --ink: #1f2328;
+      --ink-2: #2d333b;
+      --muted: #5b636c;
+      --line: #e6e2d8;
+      --paper: #fbfaf7;
+      --card: #ffffff;
+      --gold: #f2b705;
+      --gold-soft: #fff4cc;
+      --yellow: #ffe066;
+      --green: #b2f2bb;
+      --blue: #a5d8ff;
+      --pink: #fcc2d7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(31, 35, 40, .06), 0 12px 32px rgba(31, 35, 40, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #0969da; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 10; }
+    .skip:focus { left: 8px; top: 8px; }
+
+    /* Header */
+    header.site { position: sticky; top: 0; z-index: 5; background: rgba(251, 250, 247, .92); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 550; }
+    .nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 650; font-size: 16px; text-decoration: none; border: 1px solid transparent; line-height: 1.2; text-align: center; }
+    .btn-primary { background: var(--ink); color: #fff; box-shadow: inset 0 -3px 0 var(--gold); }
+    .btn-primary:hover { background: #000; }
+    .btn-gold { background: linear-gradient(135deg, #ffd43b, #f2b705); color: #3b2f00; border-color: #e0a800; }
+    .btn-gold:hover { filter: brightness(1.04); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: #cfc9bb; }
+    .btn-ghost:hover { background: #f3f0e8; }
+    .nav .btn { padding: 9px 16px; font-size: 15px; border-radius: 10px; }
+    :focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+
+    /* Hero */
+    .hero { padding: 72px 0 40px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; margin: 0 0 22px; }
+    .dots { display: inline-flex; gap: 4px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; letter-spacing: -.025em; margin: 0 auto 20px; max-width: 880px; }
+    .hl { background: linear-gradient(transparent 58%, rgba(255, 224, 102, .95) 58%, rgba(255, 224, 102, .95) 94%, transparent 94%); padding: 0 .08em; }
+    .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 720px; margin: 0 auto 30px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .fine { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+    .privacy-pill { display: inline-flex; align-items: center; gap: 10px; margin: 22px auto 0; max-width: 760px; padding: 10px 18px; border-radius: 14px; background: #eef8ef; border: 1px solid #b7dfbc; color: #1f2328; font-size: 15.5px; text-align: left; }
+    .privacy-pill .lock { font-size: 18px; line-height: 1; }
+    .privacy-pill a { white-space: nowrap; }
+
+    /* Privacy */
+    .privacy-box { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 40px 44px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; box-shadow: var(--shadow); }
+    .privacy-box h2 { margin-bottom: 10px; }
+    .privacy-box .lead-privacy { font-size: 18px; color: var(--ink-2); margin: 0 0 18px; }
+    .privacy-box ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15.5px; }
+    .privacy-box li { margin: 6px 0; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+    h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 18px; }
+    .kicker { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; font-weight: 700; color: #8a6d00; margin: 0 0 10px; }
+
+    /* Screenshots */
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
+    figure img { border-radius: 10px; width: 100%; }
+    figcaption { padding: 12px 8px 4px; font-size: 15px; color: var(--muted); text-align: center; }
+    figcaption strong { color: var(--ink); }
+
+    /* Feature strip */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .feature h3 { margin: 12px 0 6px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .swatch { display: inline-block; width: 38px; height: 16px; border-radius: 3px; }
+    .icon-box { width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; background: var(--gold-soft); color: #5c4700; }
+
+    /* Plans */
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .plan { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; }
+    .plan.pro { border: 2px solid var(--ink); box-shadow: var(--shadow); }
+    .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .plan h3 { margin: 0; font-size: 24px; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: #f6f4ee; }
+    .badge.pro { background: linear-gradient(135deg, #ffd43b, #f2b705); color: #3b2f00; border-color: #e0a800; }
+    .plan .sub { color: var(--muted); margin: 6px 0 18px; }
+    ul.checks { list-style: none; padding: 0; margin: 0 0 8px; }
+    ul.checks li { position: relative; padding: 7px 0 7px 30px; border-top: 1px solid #f0ede5; }
+    ul.checks li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 14px; height: 8px; border-left: 2.5px solid #2f9e44; border-bottom: 2.5px solid #2f9e44; transform: rotate(-45deg); }
+    .plan.pro ul.checks li::before { border-color: #b8860b; }
+    code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em; }
+    code { background: #f0eee8; padding: 1px 5px; border-radius: 4px; }
+    kbd { background: #fff; border: 1px solid #d0d7de; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+
+    /* Pricing */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .price-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
+    .price-card.featured { border: 2px solid var(--ink); box-shadow: var(--shadow); position: relative; }
+    .price-card h3 { margin: 0 0 4px; font-size: 20px; }
+    .price { font-size: 40px; font-weight: 750; letter-spacing: -.02em; margin: 10px 0 0; line-height: 1.1; }
+    .price small { font-size: 17px; font-weight: 550; color: var(--muted); letter-spacing: 0; }
+    .price-note { color: var(--muted); margin: 8px 0 18px; min-height: 52px; font-size: 15.5px; }
+    .trial { display: inline-block; background: #e6fcf5; color: #087f5b; border: 1px solid #96f2d7; font-weight: 650; font-size: 13.5px; border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+    .price-card ul { padding-left: 20px; margin: 0 0 22px; color: var(--ink-2); font-size: 15.5px; flex: 1; }
+    .price-card li { margin: 5px 0; }
+    .price-card .btn { width: 100%; }
+    .pricing-foot { text-align: center; color: var(--muted); font-size: 14.5px; margin: 22px 0 0; }
+
+    /* Delivery */
+    .delivery { background: var(--ink); color: #f0f3f6; border-radius: 24px; padding: 44px; }
+    .delivery h2 { color: #fff; }
+    .delivery .kicker { color: var(--yellow); }
+    .delivery > p, .delivery .section-head p { color: #c9d1d9; }
+    .steps { list-style: none; counter-reset: step; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .steps li { counter-increment: step; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; padding: 22px; }
+    .steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: #1f2328; font-weight: 750; margin-bottom: 12px; }
+    .steps h3 { margin: 0 0 6px; font-size: 17px; color: #fff; }
+    .steps p { margin: 0; color: #c9d1d9; font-size: 15.5px; }
+    .delivery .help { margin: 24px 0 0; color: #c9d1d9; font-size: 15px; }
+    .delivery a { color: var(--yellow); }
+
+    /* Footer */
+    footer.site { border-top: 1px solid var(--line); padding: 40px 0 48px; color: var(--muted); font-size: 15px; }
+    .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .foot-links a { color: var(--ink-2); text-decoration: none; font-weight: 550; }
+    .foot-links a:hover { text-decoration: underline; }
+    .disclaimer { margin: 22px 0 0; font-size: 13.5px; max-width: 820px; }
+
+    @media (max-width: 860px) {
+      .shots, .plans, .features, .pricing, .steps, .privacy-box { grid-template-columns: 1fr; }
+      .privacy-box { padding: 30px 22px; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .price-note { min-height: 0; }
+      .delivery { padding: 32px 22px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 18px; }
+      .features { grid-template-columns: 1fr; }
+      .nav-links a.hide-sm { display: none; }
+      .hero { padding: 48px 0 24px; }
+      section { padding: 44px 0; }
+      .btn { width: 100%; }
+      .nav .btn { width: auto; }
+      .plan, .price-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">
+        <img src="./assets/store-icon-128x128.png" alt="" width="34" height="34" />
+        <span>QuickHighlight</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="hide-sm" href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a class="hide-sm" href="./privacy-policy.html">Privacy</a>
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_H6cOXmIkUPaTCQDXLpwbWboJHbehjsIb3NabL2SuBTj" rel="noopener">Get Pro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <p class="eyebrow">
+        <span class="dots" aria-hidden="true"><i style="background:#ffe066"></i><i style="background:#b2f2bb"></i><i style="background:#a5d8ff"></i><i style="background:#fcc2d7"></i></span>
+        Chrome extension · Local-first · No account required
+      </p>
+      <h1><span class="hl">Highlight any web article</span> and keep what matters</h1>
+      <p class="lead">QuickHighlight is a local-first Chrome extension for highlighting web articles with notes, tags, instant search, and Markdown, Obsidian, and Notion exports — no account required. Your highlights are saved in your browser and restored when you come back.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_H6cOXmIkUPaTCQDXLpwbWboJHbehjsIb3NabL2SuBTj" rel="noopener">Get QuickHighlight Pro</a>
+        <a class="btn btn-ghost" href="#pricing">See pricing &amp; features</a>
+      </div>
+      <p class="fine">Free plan available · Pro from $4.99/month with a 1-month free trial</p>
+      <div class="privacy-pill">
+        <span class="lock" aria-hidden="true">&#128274;</span>
+        <span><strong>Your highlights stay on your device.</strong> No analytics. No tracking. We never see your highlights. <a href="./privacy-policy.html">Privacy details</a></span>
+      </div>
+    </div>
+
+    <section id="screenshots" aria-labelledby="shots-title" style="padding-top:24px">
+      <div class="wrap">
+        <h2 id="shots-title" class="skip">Screenshots</h2>
+        <div class="shots">
+          <figure>
+            <img src="./assets/screenshot-1-highlight-toolbar-1280x800.png" alt="A web article with yellow, green, blue, and pink highlights, and the QuickHighlight toolbar with four colors and a Note button" width="1280" height="800" />
+            <figcaption><strong>Highlight in four colors.</strong> Select text to open the toolbar, or press Alt+Shift+H.</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/screenshot-2-notes-and-popup-1280x800.png" alt="A highlight being edited with a note and tags, next to the QuickHighlight popup listing every highlight on the page" width="1280" height="800" />
+            <figcaption><strong>Notes, tags, and one popup.</strong> Edit any highlight and see every highlight on the page.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2 id="features-title">Free vs. Pro</h2>
+          <p>Everything you need to highlight, organize, find, and back up your reading is free. Pro adds advanced Obsidian, Notion, and all-pages exports.</p>
+        </div>
+
+        <div class="features" style="margin-bottom:28px">
+          <div class="feature">
+            <span aria-hidden="true"><span class="swatch" style="background:#ffe066"></span> <span class="swatch" style="background:#b2f2bb"></span> <span class="swatch" style="background:#a5d8ff"></span> <span class="swatch" style="background:#fcc2d7"></span></span>
+            <h3>Four highlight colors</h3>
+            <p>Select text on articles, blogs, docs, and most websites, then pick yellow, green, blue, or pink.</p>
+          </div>
+          <div class="feature">
+            <span class="icon-box" aria-hidden="true">#</span>
+            <h3>Notes, tags, and search</h3>
+            <p>Attach a note and tags to any highlight, then find it again with instant search and tag filtering.</p>
+          </div>
+          <div class="feature">
+            <span class="icon-box" aria-hidden="true">&#128274;</span>
+            <h3>Private by default</h3>
+            <p>Highlights stay in your browser's local storage. No account, no analytics, and no tracking.</p>
+          </div>
+        </div>
+
+        <div class="plans">
+          <div class="plan">
+            <div class="plan-top">
+              <h3>Free</h3>
+              <span class="badge">$0 · Free plan</span>
+            </div>
+            <p class="sub">No account needed.</p>
+            <ul class="checks">
+              <li>Up to 10,000 local highlights (500/page, 2,000 pages) in 4 colors</li>
+              <li>Notes &amp; tags on any highlight</li>
+              <li>Auto-restore of your highlights when you revisit a page</li>
+              <li>Search &amp; tag filtering across your highlight library</li>
+              <li>Keyboard shortcut <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></li>
+              <li>Copy Current Page as Markdown</li>
+              <li>Full JSON backup &amp; restore</li>
+            </ul>
+          </div>
+          <div class="plan pro">
+            <div class="plan-top">
+              <h3>Pro</h3>
+              <span class="badge pro">Pro</span>
+            </div>
+            <p class="sub">Everything in Free, plus:</p>
+            <ul class="checks">
+              <li>Obsidian <code>.md</code> export with customizable YAML frontmatter</li>
+              <li>All-Pages Markdown &amp; Obsidian <code>.zip</code> vault bundle</li>
+              <li>Notion-ready export</li>
+              <li>Custom export templates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Pricing</p>
+          <h2 id="pricing-title">Simple pricing</h2>
+          <p>Start free. Upgrade to Pro monthly or once for life.</p>
+        </div>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Free</h3>
+            <p class="price">$0 <small>Free plan</small></p>
+            <p class="price-note">Local highlighting (up to 500/page, 2,000 pages, 10,000 total), notes, tags, search, Copy Markdown, and JSON backup &amp; restore.</p>
+            <ul>
+              <li>Up to 10,000 local highlights (500/page, 2,000 pages) in 4 colors</li>
+              <li>Notes, tags, and auto-restore</li>
+              <li>Search &amp; tag filtering</li>
+              <li>Copy Current Page as Markdown</li>
+              <li>Full JSON backup &amp; restore</li>
+            </ul>
+            <a class="btn btn-ghost" href="#features">See what's included</a>
+          </div>
+
+          <div class="price-card featured">
+            <h3>Pro Monthly</h3>
+            <span class="trial">1-month free trial</span>
+            <p class="price">$4.99 <small>/ month</small></p>
+            <p class="price-note">Includes a 1-month free trial. Cancel anytime.</p>
+            <ul>
+              <li>Everything in Free, plus all Pro exports</li>
+              <li>Obsidian <code>.md</code> and <code>.zip</code> vault bundle</li>
+              <li>Notion-ready export</li>
+              <li>Custom Obsidian frontmatter template</li>
+            </ul>
+            <a class="btn btn-gold" href="https://buy.polar.sh/polar_cl_H6cOXmIkUPaTCQDXLpwbWboJHbehjsIb3NabL2SuBTj" rel="noopener">Start free trial</a>
+          </div>
+
+          <div class="price-card">
+            <h3>Pro Lifetime</h3>
+            <p class="price">$59.99 <small>one-time</small></p>
+            <p class="price-note">Pay once, unlock Pro forever.</p>
+            <ul>
+              <li>Everything in Free, plus all Pro exports</li>
+              <li>Obsidian <code>.md</code> and <code>.zip</code> vault bundle</li>
+              <li>Notion-ready export</li>
+              <li>Custom Obsidian frontmatter template</li>
+            </ul>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_H6cOXmIkUPaTCQDXLpwbWboJHbehjsIb3NabL2SuBTj" rel="noopener">Get Lifetime Pro</a>
+          </div>
+        </div>
+        <p class="pricing-foot">Prices shown in USD. Checkout is handled by Polar, our merchant of record, which may show local currency and applicable taxes.</p>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title" style="padding-top:8px">
+      <div class="wrap">
+        <div class="privacy-box">
+          <div>
+            <p class="kicker">Privacy</p>
+            <h2 id="privacy-title">Your highlights stay on your device</h2>
+            <p class="lead-privacy">No analytics. No tracking. We never see your highlights.</p>
+            <a class="btn btn-ghost" href="./privacy-policy.html">Read the privacy policy</a>
+          </div>
+          <ul>
+            <li>QuickHighlight runs no server of its own. Your highlights, notes, tags, and the pages you highlight stay in your browser's local storage.</li>
+            <li>No account is needed for the Free plan.</li>
+            <li>If you buy Pro, checkout is handled by Polar, which processes your email and payment details; those appear to the seller as order records in Polar.</li>
+            <li>Activating Pro sends your license key and activation details to Polar to activate, recheck (at most once a day), and deactivate the license. Your highlights are never included.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="license" aria-labelledby="license-title">
+      <div class="wrap">
+        <div class="delivery">
+          <p class="kicker">Pro license</p>
+          <h2 id="license-title">How Pro license delivery works</h2>
+          <p>QuickHighlight Pro is a digital product delivered as a license key. No shipping is involved.</p>
+          <ol class="steps">
+            <li>
+              <h3>Complete checkout on Polar</h3>
+              <p>Choose Pro Monthly or Pro Lifetime and pay securely through Polar's checkout.</p>
+            </li>
+            <li>
+              <h3>Receive your license key</h3>
+              <p>Your license key is delivered immediately by email and is also available in the Polar Customer Portal.</p>
+            </li>
+            <li>
+              <h3>Activate Pro in the extension</h3>
+              <p>Open the QuickHighlight popup, go to the <strong>Pro &amp; License</strong> tab, paste your license key, and click Activate.</p>
+            </li>
+          </ol>
+          <p class="help">Need help with your license? Email <a href="mailto:rivona.founder@gmail.com">rivona.founder@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-row">
+        <a class="brand" href="./index.html">
+          <img src="./assets/store-icon-128x128.png" alt="" width="34" height="34" />
+          <span>QuickHighlight</span>
+        </a>
+        <div class="foot-links">
+          <a href="#pricing">Pricing</a>
+          <a href="mailto:rivona.founder@gmail.com">Support: rivona.founder@gmail.com</a>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <p class="disclaimer">Obsidian and Notion are trademarks of their respective owners. QuickHighlight is an independent tool and is not affiliated with or endorsed by Obsidian or Notion.</p>
+      <p class="disclaimer">&copy; 2026 QuickHighlight.</p>
